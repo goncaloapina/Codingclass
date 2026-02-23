@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ESCP Thesis Supervisor Matcher</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>ESCP Thesis Supervisor Matcher</h1>
+        <p>
+          Get 3 suggested ESCP Business School professors from publicly available profile descriptions and publication topics.
+        </p>
+      </header>
+
+      <form id="matcher-form" class="card">
+        <label for="topic">Thesis topic</label>
+        <textarea
+          id="topic"
+          name="topic"
+          rows="4"
+          placeholder="Example: Impact investing and ESG metrics in private equity"
+          required
+        ></textarea>
+
+        <label for="campus">Preferred campus location (optional)</label>
+        <select id="campus" name="campus">
+          <option value="">No preference</option>
+          <option value="Berlin">Berlin</option>
+          <option value="London">London</option>
+          <option value="Madrid">Madrid</option>
+          <option value="Paris">Paris</option>
+          <option value="Turin">Turin</option>
+          <option value="Warsaw">Warsaw</option>
+        </select>
+
+        <button type="submit">Find supervisors</button>
+      </form>
+
+      <section id="results" class="results"></section>
+
+      <footer>
+        <p>
+          Note: This tool is advisory only. Always verify current faculty availability and supervision policies directly with ESCP.
+        </p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
