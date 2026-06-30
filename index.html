@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Is it time to retire the Instant Pot? 🐢🍚</title>
+<style>
+  :root {
+    --cream: #fff7ec;
+    --pink: #ffd6e0;
+    --mint: #c7f0d8;
+    --sun: #ffe28a;
+    --ink: #4a3b32;
+    --yes: #7bd88f;
+    --yes-dark: #3fae5a;
+    --no: #ff9aa2;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+  }
+
+  body {
+    font-family: "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 15% 20%, var(--pink) 0, transparent 35%),
+      radial-gradient(circle at 85% 15%, var(--mint) 0, transparent 35%),
+      radial-gradient(circle at 50% 90%, var(--sun) 0, transparent 45%),
+      var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
+    position: relative;
+  }
+
+  /* floating background animals */
+  .floaty {
+    position: fixed;
+    font-size: 2.6rem;
+    opacity: 0.55;
+    pointer-events: none;
+    animation: bob 6s ease-in-out infinite;
+    z-index: 0;
+    user-select: none;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50%      { transform: translateY(-22px) rotate(6deg); }
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 7vh 20px 14vh;
+  }
+
+  .pot {
+    font-size: 5.5rem;
+    display: inline-block;
+    animation: wobble 3.5s ease-in-out infinite;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-4deg); }
+    50%      { transform: rotate(4deg); }
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    margin: 0.3em 0 0.1em;
+    line-height: 1.15;
+    text-shadow: 2px 2px 0 #fff;
+  }
+
+  .de {
+    font-size: clamp(1.1rem, 3.2vw, 1.6rem);
+    color: #8a6d5c;
+    font-style: italic;
+    margin: 0 0 0.6em;
+  }
+
+  .sub {
+    font-size: 1.05rem;
+    color: #8a6d5c;
+    margin-bottom: 2.2em;
+  }
+
+  .boxes {
+    display: flex;
+    gap: 28px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 130px;
+  }
+
+  .box {
+    border: none;
+    border-radius: 26px;
+    padding: 26px 46px;
+    font-family: inherit;
+    font-size: 1.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 0 rgba(0,0,0,0.12), 0 14px 24px rgba(0,0,0,0.12);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    color: #fff;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+  }
+
+  .yes {
+    background: linear-gradient(145deg, var(--yes), var(--yes-dark));
+  }
+  .yes:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 12px 0 rgba(0,0,0,0.12), 0 18px 28px rgba(0,0,0,0.18);
+  }
+  .yes:active { transform: translateY(2px) scale(0.98); }
+
+  .no {
+    background: linear-gradient(145deg, var(--no), #e76f7a);
+    position: relative;
+    z-index: 5;
+  }
+
+  /* once the No box has fled, it floats absolutely */
+  .no.loose {
+    position: fixed;
+    margin: 0;
+  }
+
+  .hint {
+    margin-top: 3.2em;
+    font-size: 0.95rem;
+    color: #a78c7b;
+    min-height: 1.4em;
+  }
+
+  .credit {
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    font-size: 0.8rem;
+    color: #b7a394;
+    z-index: 1;
+  }
+
+  /* celebration confetti animal burst */
+  .burst {
+    position: fixed;
+    font-size: 2rem;
+    pointer-events: none;
+    z-index: 50;
+    animation: fly 1.1s ease-out forwards;
+  }
+  @keyframes fly {
+    0%   { transform: translate(0,0) scale(0.4); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) scale(1.3) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <!-- floating background friends -->
+  <div class="floaty" style="top: 12%; left: 6%;  animation-delay: 0s;">🐢</div>
+  <div class="floaty" style="top: 22%; right: 8%; animation-delay: 1.1s;">🦔</div>
+  <div class="floaty" style="top: 60%; left: 9%;  animation-delay: 2.2s;">🐹</div>
+  <div class="floaty" style="top: 70%; right: 10%;animation-delay: 0.6s;">🦦</div>
+  <div class="floaty" style="top: 42%; left: 3%;  animation-delay: 1.7s;">🐥</div>
+  <div class="floaty" style="top: 48%; right: 4%; animation-delay: 2.8s;">🐰</div>
+
+  <main class="wrap">
+    <div class="pot">🍲</div>
+    <h1>Is it time to retire the Instant Pot?</h1>
+    <p class="de">Ist es Zeit, den Instant Pot in den Ruhestand zu schicken?</p>
+    <p class="sub">The little animals are voting. 🐾 Cast yours below.<br>
+      <small>Die kleinen Tiere stimmen ab. Stimm auch du ab.</small></p>
+
+    <div class="boxes">
+      <button class="box yes" id="yes">YES 🎉<br><span style="font-size:0.7em;font-weight:normal;">Ja!</span></button>
+      <button class="box no"  id="no">NO 🙅<br><span style="font-size:0.7em;font-weight:normal;">Nein!</span></button>
+    </div>
+
+    <p class="hint" id="hint">Pssst… the “No” button is a bit shy. 🐢💨</p>
+  </main>
+
+  <p class="credit">Made with 🐾 &amp; love · Mit 🐾 und Liebe gemacht</p>
+
+<script>
+  // Cuckoo rice cookers on Amazon
+  var CUCKOO_URL = "https://www.amazon.com/s?k=cuckoo+rice+cooker";
+
+  var yes  = document.getElementById("yes");
+  var no   = document.getElementById("no");
+  var hint = document.getElementById("hint");
+
+  var fleeCount = 0;
+  var teaseEN = [
+    "Nope! Catch me if you can! 🐇",
+    "Too slow, little chef! 🐌",
+    "The Instant Pot says hi! 👋",
+    "Wheee! 🦔",
+    "Almost! …not. 😆",
+    "Run run run! 🐹💨"
+  ];
+  var teaseDE = [
+    "Nö! Fang mich doch! 🐇",
+    "Zu langsam! 🐌",
+    "Der Instant Pot grüßt! 👋",
+    "Huiii! 🦔",
+    "Fast! …nicht. 😆",
+    "Lauf lauf lauf! 🐹💨"
+  ];
+
+  function flee() {
+    var box = no.getBoundingClientRect();
+    // first time: detach from layout so it can roam freely
+    if (!no.classList.contains("loose")) {
+      no.classList.add("loose");
+      no.style.left = box.left + "px";
+      no.style.top  = box.top + "px";
+    }
+
+    var pad = 16;
+    var maxX = window.innerWidth  - no.offsetWidth  - pad;
+    var maxY = window.innerHeight - no.offsetHeight - pad;
+
+    var nx = Math.random() * maxX + pad / 2;
+    var ny = Math.random() * maxY + pad / 2;
+
+    no.style.transition = "left 0.18s ease, top 0.18s ease, transform 0.18s ease";
+    no.style.left = Math.max(pad, Math.min(nx, maxX)) + "px";
+    no.style.top  = Math.max(pad, Math.min(ny, maxY)) + "px";
+    no.style.transform = "rotate(" + (Math.random() * 40 - 20) + "deg)";
+
+    var i = fleeCount % teaseEN.length;
+    hint.innerHTML = teaseEN[i] + "<br><small>" + teaseDE[i] + "</small>";
+    fleeCount++;
+  }
+
+  // run away on hover / approach
+  no.addEventListener("mouseenter", flee);
+  no.addEventListener("mousedown", flee);   // for the fast clickers
+  // touch devices: dodge on tap-attempt too
+  no.addEventListener("touchstart", function (e) { e.preventDefault(); flee(); }, { passive: false });
+
+  // also dodge when the cursor gets close, even without touching it
+  document.addEventListener("mousemove", function (e) {
+    var r = no.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height / 2;
+    var dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+    if (dist < 90) flee();
+  });
+
+  // YES → confetti, then off to the Cuckoo rice cookers
+  function celebrate(then) {
+    var animals = ["🐢","🦔","🐹","🦦","🐥","🐰","🎉","🍚","🐾"];
+    for (var k = 0; k < 24; k++) {
+      var s = document.createElement("div");
+      s.className = "burst";
+      s.textContent = animals[k % animals.length];
+      s.style.left = (window.innerWidth / 2) + "px";
+      s.style.top  = (window.innerHeight / 2) + "px";
+      s.style.setProperty("--dx", (Math.random() * 700 - 350) + "px");
+      s.style.setProperty("--dy", (Math.random() * 700 - 350) + "px");
+      document.body.appendChild(s);
+      (function (el) { setTimeout(function () { el.remove(); }, 1200); })(s);
+    }
+    hint.innerHTML = "Yay! Off to find a shiny new Cuckoo… 🍚✨<br>" +
+                     "<small>Juhu! Auf zum neuen Cuckoo-Reiskocher…</small>";
+    setTimeout(then, 900);
+  }
+
+  yes.addEventListener("click", function () {
+    celebrate(function () { window.location.href = CUCKOO_URL; });
+  });
+</script>
+</body>
+</html>
